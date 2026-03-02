@@ -1,0 +1,381 @@
+.slot-machine-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #1a0a2e 0%, #0a0415 60%, #000 100%);
+  padding: 20px;
+}
+
+/* Neon frame */
+.neon-frame {
+  background: linear-gradient(180deg, #120824 0%, #0d0520 50%, #120824 100%);
+  border: 3px solid #ff6b35;
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow:
+    0 0 30px rgba(255, 107, 53, 0.4),
+    0 0 60px rgba(255, 107, 53, 0.2),
+    inset 0 0 30px rgba(0, 0, 0, 0.5);
+  max-width: 600px;
+  width: 100%;
+  position: relative;
+}
+
+/* Marquee */
+.marquee {
+  text-align: center;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.marquee-lights {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 10px;
+}
+
+.marquee-bulb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  animation: bulbBlink 1.2s ease-in-out infinite;
+}
+
+.bulb-0 {
+  background: #ff0;
+  box-shadow: 0 0 8px #ff0;
+  animation-delay: 0s;
+}
+
+.bulb-1 {
+  background: #f00;
+  box-shadow: 0 0 8px #f00;
+  animation-delay: 0.4s;
+}
+
+.bulb-2 {
+  background: #0f0;
+  box-shadow: 0 0 8px #0f0;
+  animation-delay: 0.8s;
+}
+
+@keyframes bulbBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.machine-title {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 28px;
+  color: #ffd700;
+  text-shadow:
+    0 0 10px #ffd700,
+    0 0 30px #ffd700,
+    0 0 60px rgba(255, 215, 0, 0.5);
+  margin: 0;
+  letter-spacing: 4px;
+  animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 10px #ffd700,
+      0 0 30px #ffd700,
+      0 0 60px rgba(255, 215, 0, 0.5);
+  }
+  50% {
+    text-shadow:
+      0 0 20px #ffd700,
+      0 0 50px #ffd700,
+      0 0 100px rgba(255, 215, 0, 0.8),
+      0 0 150px rgba(255, 215, 0, 0.4);
+  }
+}
+
+.machine-subtitle {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 12px;
+  color: #ff6b35;
+  letter-spacing: 8px;
+  margin-top: 8px;
+  text-shadow: 0 0 10px rgba(255, 107, 53, 0.8);
+}
+
+/* Reels */
+.reels-container {
+  position: relative;
+  margin: 20px 0;
+}
+
+.reels-frame {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(180deg, #0a0415 0%, #16082b 50%, #0a0415 100%);
+  border-radius: 16px;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8);
+}
+
+.win-line {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.5), transparent);
+  pointer-events: none;
+}
+
+/* Win overlay */
+.win-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 16px;
+  animation: winFadeIn 0.3s ease-out;
+  z-index: 10;
+}
+
+@keyframes winFadeIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.win-text {
+  text-align: center;
+  animation: winPulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes winPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+.win-tokens {
+  display: block;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 32px;
+  color: #ffd700;
+  text-shadow:
+    0 0 20px #ffd700,
+    0 0 40px rgba(255, 215, 0, 0.6);
+}
+
+.win-label {
+  display: block;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 12px;
+  color: #ff6b35;
+  margin-top: 8px;
+  letter-spacing: 3px;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.spin-button {
+  position: relative;
+  padding: 16px 40px;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 14px;
+  color: #fff;
+  background: linear-gradient(180deg, #ff4444 0%, #cc0000 100%);
+  border: 3px solid #ff6666;
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.2s;
+  box-shadow:
+    0 4px 15px rgba(255, 0, 0, 0.4),
+    0 0 30px rgba(255, 0, 0, 0.2);
+}
+
+.spin-button:hover:not(.disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 20px rgba(255, 0, 0, 0.6),
+    0 0 40px rgba(255, 0, 0, 0.3);
+}
+
+.spin-button:active:not(.disabled) {
+  transform: translateY(1px);
+}
+
+.spin-button.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  animation: spinButtonPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes spinButtonPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 0, 0, 0.4); }
+  50% { box-shadow: 0 0 40px rgba(255, 0, 0, 0.8); }
+}
+
+.btn-text {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  animation: btnGlowRotate 3s linear infinite;
+}
+
+@keyframes btnGlowRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.reset-button {
+  padding: 16px 24px;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 10px;
+  color: #888;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.reset-button:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ccc;
+}
+
+/* Connection status */
+.connection-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  margin-bottom: 16px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-dot.connected {
+  background: #00ff88;
+  box-shadow: 0 0 8px #00ff88;
+}
+
+.status-dot.connecting {
+  background: #ffa500;
+  box-shadow: 0 0 8px #ffa500;
+  animation: blink 1s ease-in-out infinite;
+}
+
+.status-dot.disconnected {
+  background: #ff4444;
+  box-shadow: 0 0 8px #ff4444;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.status-text {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 8px;
+  color: #666;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reconnect-btn {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 7px;
+  color: #ff6b35;
+  background: none;
+  border: 1px solid #ff6b35;
+  border-radius: 4px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.reconnect-btn:hover {
+  background: rgba(255, 107, 53, 0.1);
+}
+
+/* Event log */
+.event-log {
+  margin-top: 20px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.log-title {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 9px;
+  color: #ff6b35;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.log-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.log-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  animation: logSlideIn 0.3s ease-out;
+}
+
+@keyframes logSlideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.log-time {
+  color: #555;
+  font-size: 10px;
+}
+
+.log-tokens {
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.log-tool {
+  color: #666;
+  font-size: 10px;
+  margin-left: auto;
+}

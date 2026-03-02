@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/claude-code/main/hooks-schema.json",
+  "_comment": "Copy the hooks section into your ~/.claude/settings.json or .claude/settings.json",
+  "hooks": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "./hooks/token-tracker.sh",
+        "timeout": 5000
+      }
+    ],
+    "PostToolUse": [
+      {
+        "type": "command",
+        "command": "./hooks/token-tracker.sh",
+        "timeout": 5000
+      }
+    ]
+  }
+}

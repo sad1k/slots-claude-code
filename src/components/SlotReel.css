@@ -1,0 +1,112 @@
+.slot-reel {
+  position: relative;
+  width: 120px;
+  height: 240px;
+  margin: 0 8px;
+  perspective: 400px;
+}
+
+.reel-window {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #1a0a2e 0%, #16082b 50%, #1a0a2e 100%);
+  border: 3px solid #ff6b35;
+  box-shadow:
+    0 0 15px rgba(255, 107, 53, 0.5),
+    inset 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+.reel-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  transition: transform 0.05s linear;
+}
+
+.reel-strip.animate {
+  animation: reelBlur 0.1s linear infinite;
+}
+
+@keyframes reelBlur {
+  0% { transform: translateY(-5px); }
+  50% { transform: translateY(5px); }
+  100% { transform: translateY(-5px); }
+}
+
+.reel-symbol {
+  font-size: 56px;
+  line-height: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+
+.reel-symbol.active {
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+}
+
+.reel-symbol.faded {
+  opacity: 0.3;
+  font-size: 44px;
+}
+
+.reel-blur-top,
+.reel-blur-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 60px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.reel-blur-top {
+  top: 0;
+  background: linear-gradient(180deg, #1a0a2e 0%, transparent 100%);
+}
+
+.reel-blur-bottom {
+  bottom: 0;
+  background: linear-gradient(0deg, #1a0a2e 0%, transparent 100%);
+}
+
+.reel-highlight {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 82px;
+  border-top: 2px solid rgba(255, 215, 0, 0.6);
+  border-bottom: 2px solid rgba(255, 215, 0, 0.6);
+  pointer-events: none;
+  z-index: 3;
+  box-shadow:
+    0 -2px 10px rgba(255, 215, 0, 0.3),
+    0 2px 10px rgba(255, 215, 0, 0.3);
+}
+
+.spinning .reel-window {
+  box-shadow:
+    0 0 25px rgba(255, 107, 53, 0.8),
+    inset 0 0 30px rgba(0, 0, 0, 0.8),
+    0 0 60px rgba(255, 107, 53, 0.3);
+}
+
+.stopping .reel-strip {
+  animation: reelBounce 0.3s ease-out;
+}
+
+@keyframes reelBounce {
+  0% { transform: translateY(-10px); }
+  60% { transform: translateY(5px); }
+  100% { transform: translateY(0); }
+}
